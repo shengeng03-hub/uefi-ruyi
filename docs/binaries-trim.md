@@ -28,3 +28,19 @@ Binaries 只需满足构建期引用，运行时不依赖。
 ## 待真机/构建确认
 - Include/*.inc 与 Extra.fdf.inc 的 Binaries 引用清单（首次 CI 日志）。
 - fastboot max-download-size 决定 FD/镜像上限（采集脚本）。
+
+## 构建 #9 实证（2026-12-23）
+- 报错：error 000E `Binaries/sheng/MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf` not found。
+- 核查：Device-Binaries @ a1501e0c（Binaries 子模块指针）根目录无
+  sheng 条目，Binaries/sheng/* 全部不存在；sheng 上游同样如此，
+  其 vendor 文件应由 UniXNU fetch 另行注入，ruyi 无此注入。
+- 全部 Binaries 引用盘点（APRIORI.inc/DXE.inc/RAW.inc/
+  SiliciumPkg.dsc.inc/Extra.fdf.inc/Common.fdf.inc/QcomPkg.*）：
+  仅 2 处无守卫——APRIORI.inc DevicePathDxe、RAW.inc SecParti.cfg；
+  其余均在 `!if $(SHENG_VENDOR_HW) == 1` 或
+  `!if $(USE_CUSTOM_DISPLAY_DRIVER) == 1` 内，阶段 1 不进 FV。
+- 修复：APRIORI 改源码版 `MdeModulePkg/Universal/DevicePathDxe/DevicePathDxe.inf`
+  （与 DXE.inc、SiliciumPkg.dsc.inc [Components] 一致，mu_basecore
+  实存已核）；RAW SecParti.cfg 加 SHENG_VENDOR_HW 守卫（阶段 3
+  须自备 ruyi 版）；ruyi.dsc 显式定义 SHENG_VENDOR_HW=0、
+  SHENG_BOOT_GUARD=0（此前未定义，靠未定义宏语义）。

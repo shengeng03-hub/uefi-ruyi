@@ -46,3 +46,10 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
 - PineapplePkg include 路径解析（PACKAGES_PATH 含 Silicon/Qualcomm，
   board.toml packages 已列）。
 - Kailua SEC 库与 SM8650 的兼容性报错。
+
+## 本轮待推送（构建#9 Binaries 修复，未推送）
+- uefi-ruyi仓库（sheng分支）：
+  - Platforms/Xiaomi/shengPkg/Include/APRIORI.inc（上游副本+1行改源码版DevicePathDxe）
+  - Platforms/Xiaomi/shengPkg/Include/RAW.inc（上游副本+SecParti.cfg加守卫）
+  - Platforms/Xiaomi/shengPkg/ruyi.dsc（显式SHENG_VENDOR_HW=0/SHENG_BOOT_GUARD=0）
+  - docs/binaries-trim.md、docs/push-manifest.md（本清单更新）
