@@ -21,6 +21,14 @@
   # Stage 1: Mu drivers only, ABL splash scan-out kept (same rationale as
   # sheng: vendor HW init blanks the panel). Flip to 1 only in stage 3.
   RUYI_VENDOR_HW                 = 0
+  # Include/APRIORI.inc, DXE.inc, RAW.inc guard every Binaries/sheng
+  # vendor driver with SHENG_VENDOR_HW (sheng.dsc defines it = 0).
+  # ruyi.dsc previously left it undefined; define explicitly so the
+  # stage 1 trim does not depend on undefined-macro semantics.
+  SHENG_VENDOR_HW                = 0
+!ifndef SHENG_BOOT_GUARD
+  DEFINE SHENG_BOOT_GUARD         = 0
+!endif
 !ifndef RUYI_RAM_GB
   # 2026-12-23真机采集: MemTotal 11442704 kB = 12GB版 (非16GB)。
   DEFINE RUYI_RAM_GB             = 12
