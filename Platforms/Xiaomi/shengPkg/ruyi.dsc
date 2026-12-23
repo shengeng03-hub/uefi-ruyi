@@ -96,9 +96,17 @@
   UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
   UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
   DarwinBootPkg/Driver/DarwinBoot.inf
-  # TODO: sheng-specific ShengDisplayDepexDxe/ShengGopLogDxe/
-  # ShengBootMemoryDxe/ShengKeyInputDxe dropped; ruyi equivalents
-  # (GOP log, boot memory, key input) to be ported in stage 1b.
+  # Include/DXE.inc references these two unguarded (build #10 F001:
+  # in FDF, not in DSC). Both are generic enough for stage 1 compile:
+  # ShengBootMemoryDxe adds DRAM from the ABL FDT memory/reserved-memory
+  # nodes to the GCD map (no hardcoded sheng addresses; limits are
+  # ADD_LIMIT 1GB / ADD_BELOW 4GB), ShengKeyInputDxe polls SPMI keys
+  # (arbiter 0x0C400000, TODO verify on SM8650 before relying on input).
+  shengPkg/Drivers/ShengBootMemoryDxe/ShengBootMemoryDxe.inf
+  shengPkg/Drivers/ShengKeyInputDxe/ShengKeyInputDxe.inf
+  # TODO: ShengDisplayDepexDxe/ShengGopLogDxe only referenced under
+  # USE_CUSTOM_DISPLAY_DRIVER=1 (DXE.inc), dropped for stage 1;
+  # ruyi equivalents to be ported in stage 1b/3.
 
 [LibraryClasses]
   UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
