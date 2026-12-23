@@ -1,0 +1,42 @@
+#
+# Xiaomi MIX Flip (ruyi, SM8650) boot image config.
+# Format mirrors UniXNU/uefi-sheng Resources/Configs/sheng.toml
+# (checked 2026-12-23 against sheng/giulia/peridot/aston).
+# Platform/DSC/framebuffer/RAM live elsewhere: board.toml
+# [firmware] config="ruyi", dsc="Platforms/Xiaomi/shengPkg/ruyi.dsc";
+# framebuffer 1224x2912 (Display Reserved 0xFC400000) and
+# RUYI_RAM_GB=12 are in ruyi.dsc. This file only describes how
+# the UEFI FD is packed into an Android boot image.
+#
+
+#
+# Boot Shim Configs
+#
+[boot_shim]
+requires_kernel_header = true
+
+#
+# UEFI FD Configs
+#
+# Same base/size as sheng (SM8550), giulia, peridot (SM8635), aston.
+# TODO: verify against FD_BASE/FD_SIZE defines inherited from the
+# shengPkg include fragments in this fork before first boot attempt.
+[uefi_fd]
+base = 0xA7100000
+size = 0x300000
+
+#
+# Android Boot Image Kernel Configs
+#
+[boot_image_kernel]
+kernel_compression = "gzip"
+append_dtb         = true
+
+#
+# Android Boot Image Configs
+#
+# Stock ruyi boot.img (official OS4.0.3.0.XNICNXM) is header v4
+# with os_version field zero, so os_version/os_patch_level are
+# omitted like peridot.toml. Stage 1 uses `fastboot boot` only.
+[boot_image]
+header_version = 4
