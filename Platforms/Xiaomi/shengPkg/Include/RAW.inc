@@ -1,8 +1,14 @@
 // Board raw files must come from sheng firmware, not QRD8550.
+// ruyi stage 1: SecParti.cfg is vendor-stack config and Binaries/sheng
+// does not exist in Device-Binaries @ a1501e0c (build #9 follow-on
+// error 000E). Guarded like the other vendor drivers; stage 3 must
+// supply a ruyi SecParti.cfg instead of reusing sheng's.
+!if $(SHENG_VENDOR_HW) == 1
   FILE FREEFORM = A1E235DE-E825-4591-9623-C43175811826 {
     SECTION UI = "SecParti.cfg"
     SECTION RAW = Binaries/sheng/RawFiles/SecParti.cfg
   }
+!endif
 
 !if $(USE_CUSTOM_DISPLAY_DRIVER) == 1
   # Stock sheng N81A panel data, original FFS GUIDs and UI names, matched to
