@@ -73,3 +73,24 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
 - uefi-ruyi仓库（sheng分支）：
   - Platforms/Xiaomi/shengPkg/ruyi.dsc（[Components] 加两驱动）
   - docs/push-manifest.md（本清单更新）
+
+## 本轮待推送（构建#11 GenFv重复GUID修复，未推送）
+- 报错：GenFv ERROR 2000，FVMAIN第21/42文件GUID相同
+  75ca63ad-fbae-4a06-92a0-f937c671251d = UniXNURamDiskDxe
+  （UniXNU/package/UniXNUPkg/Driver/UniXNURamDiskDxe INF FILE_GUID）。
+  组件已全部编译通过，卡FV打包。
+- 根因：上游Include/DXE.inc:50已含UniXNURamDiskDxe、:53已含
+  DarwinBoot（sheng.fdf原版只在FDF加UniXNU/UniXNUDxe），
+  ruyi.fdf草案又把两者加了一遍。DarwinBoot是下一个同类报错。
+- 修复：ruyi.fdf删掉多加的UniXNURamDiskDxe/DarwinBoot两行，
+  保留DXE.inc原版位置，与sheng.fdf一致；文件头注释同步。
+- 盘点：脚本解析FVMAIN全部条目（DXE.inc+RAW.inc+ruyi.fdf+
+  QcomPkg/Extra.fdf.inc+SiliciumPkg/Extra.fdf.inc，宏
+  SHENG_VENDOR_HW=0/USE_CUSTOM_DISPLAY_DRIVER=0/
+  SHENG_BOOT_GUARD=0/RUYI_VENDOR_HW=0/ENABLE_SECUREBOOT=0，
+  APRIORI为排序引用不计文件）共53条，修复前重复恰为上述两处，
+  修复后重复为零（含同名不同路径检查）；FVMAIN_COMPACT
+  （Sec+FV_IMAGE+Common规则）无重复。
+- uefi-ruyi仓库（sheng分支）：
+  - Platforms/Xiaomi/shengPkg/ruyi.fdf（删两行重复INF+注释）
+  - docs/push-manifest.md（本清单更新）
