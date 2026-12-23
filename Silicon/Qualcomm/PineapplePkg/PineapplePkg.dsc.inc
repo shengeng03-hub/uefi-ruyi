@@ -28,8 +28,9 @@
   gArmPlatformTokenSpaceGuid.PcdCoreCount|8
   gArmPlatformTokenSpaceGuid.PcdClusterCount|4
 
-  # TODO(SM8650): GIC bases copied from Kailua, verify in sm8650.dtsi
-  # (interrupt-controller node) / 真机 /proc/iomem.
+  # GIC bases verified 2026-12-23真机 /proc/iomem:
+  # GICD 0x17100000-0x1710ffff, GICR 0x17180000-0x1737ffff
+  # (8核redistributor), arch timer 0x17421000。
   gArmTokenSpaceGuid.PcdGicDistributorBase|0x17100000
   gArmTokenSpaceGuid.PcdGicRedistributorsBase|0x17180000
 
