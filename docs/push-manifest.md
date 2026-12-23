@@ -53,3 +53,23 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
   - Platforms/Xiaomi/shengPkg/Include/RAW.inc（上游副本+SecParti.cfg加守卫）
   - Platforms/Xiaomi/shengPkg/ruyi.dsc（显式SHENG_VENDOR_HW=0/SHENG_BOOT_GUARD=0）
   - docs/binaries-trim.md、docs/push-manifest.md（本清单更新）
+
+## 本轮待推送（构建#10 F001 修复，未推送）
+- 根因：上游 Include/DXE.inc 无守卫引用 ShengBootMemoryDxe（:49）、
+  ShengKeyInputDxe（:82），ruyi.dsc 此前把两者一并 dropped，
+  FDF 有、DSC 无 → error F001。sheng.dsc 原版在 [Components]
+  无条件声明两者。
+- 修复：ruyi.dsc [Components] 加回两者。BootMemory 为通用实现
+  （读 ABL FDT memory/reserved-memory 节点加 GCD 内存，无 sheng
+  硬编码地址，上限 1GB/4GB 以下），阶段1需要；KeyInput 走 SPMI
+  arbiter 0x0C400000 提供 SimpleTextIn，SM8650 地址待真机核，
+  编译期无碍。ShengDisplayDepexDxe/ShengGopLogDxe 仅在
+  USE_CUSTOM_DISPLAY_DRIVER=1 守卫内，阶段1不进 FV，未加。
+- 盘点：脚本比对 FDF 侧（ruyi.fdf+APRIORI.inc+DXE.inc+RAW.inc+
+  Extra.fdf.inc+Common.fdf.inc，宏 SHENG_VENDOR_HW=0/
+  USE_CUSTOM_DISPLAY_DRIVER=0/SHENG_BOOT_GUARD=0/RUYI_VENDOR_HW=0）
+  77 个模块 vs DSC 侧（ruyi.dsc+PineapplePkg+QcomPkg+SiliciumPkg
+  dsc.inc）组件，修复后缺失为零。
+- uefi-ruyi仓库（sheng分支）：
+  - Platforms/Xiaomi/shengPkg/ruyi.dsc（[Components] 加两驱动）
+  - docs/push-manifest.md（本清单更新）
