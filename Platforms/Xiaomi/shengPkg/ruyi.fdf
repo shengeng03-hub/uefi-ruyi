@@ -2,8 +2,9 @@
 #  Xiaomi MIX Flip (ruyi, SM8650) FDF. Draft 2026-12-23, derived from
 #  sheng.fdf in UniXNU/uefi-sheng @ f8cd5789. FD name stays
 #  SILICIUM_UEFI (board.toml [firmware] fd). UniXNU/UniXNUDxe embedded
-#  below; DarwinBoot/UniXNURamDiskDxe/DiskIoDxe/FAT must be confirmed
-#  in Include/DXE.inc on first CI build (TODO).
+#  below; UniXNURamDiskDxe/DarwinBoot/DiskIoDxe/FAT already come via
+#  Include/DXE.inc (confirmed build #11: re-adding them here gave
+#  GenFv ERROR 2000 duplicate file GUID).
 #  SPDX-License-Identifier: BSD-2-Clause-Patent
 ##
 
@@ -101,11 +102,10 @@ READ_LOCK_STATUS   = TRUE
   INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
   INF SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe.inf
 
-  # UniXNU
+  # UniXNU (UniXNURamDiskDxe and DarwinBoot are already in
+  # Include/DXE.inc, same as sheng.fdf; do not re-add here)
   INF UniXNUPkg/Application/UniXNU/UniXNU.inf
   INF UniXNUPkg/Driver/UniXNUDxe/UniXNUDxe.inf
-  INF UniXNUPkg/Driver/UniXNURamDiskDxe/UniXNURamDiskDxe.inf
-  INF DarwinBootPkg/Driver/DarwinBoot.inf
 
   # IORT DT
   INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
