@@ -19,8 +19,9 @@ requires_kernel_header = true
 # UEFI FD Configs
 #
 # Same base/size as sheng (SM8550), giulia, peridot (SM8635), aston.
-# TODO: verify against FD_BASE/FD_SIZE defines inherited from the
-# shengPkg include fragments in this fork before first boot attempt.
+# Matches MemoryMapLib FD window (UEFI FD 0xA7100000/0x300000, stack
+# 0xA760D000) and ruyi.dsc PcdCPUCoresStackBase; on ruyi the window
+# sits in ramoops 0xA7000000..0xA7400000 + free RAM above it.
 [uefi_fd]
 base = 0xA7100000
 size = 0x300000

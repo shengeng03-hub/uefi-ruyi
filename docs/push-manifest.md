@@ -94,3 +94,24 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
 - uefi-ruyi仓库（sheng分支）：
   - Platforms/Xiaomi/shengPkg/ruyi.fdf（删两行重复INF+注释）
   - docs/push-manifest.md（本清单更新）
+
+## 本轮待推送（构建#14后内存表填实，未推送）
+- 背景：#14已出boot镜像，但内存表仍是sheng版且宏名对不上
+  （ruyi.dsc定义RUYI_12GB_MEMORY_MAP，库认SHENG_12GB_MEMORY_MAP，
+  实际走8GiB回退表），禁止直接fastboot boot。
+- 修复：新增ruyi版MemoryMapLib.c（上游副本改数据：FDT
+  /memory+/reserved-memory+iomem双源，Display Reserved改
+  0xFC400000，高段精确四段+Top Reserved 0xAEF010000，删sheng
+  独有carveout与动态cut）；ruyi.dsc补-DSHENG_12GB_MEMORY_MAP=1、
+  栈基址0xA760D000保留并注明FD窗口依据（ramoops低4MiB被FD
+  覆盖、0xA7400000-0xA8000000为空闲RAM）、帧缓冲1224x2912由
+  panel timing坐实（stride仍假设width*4）；ruyi.toml注释对齐。
+  ConfigurationMapLib/PlatformSecLib继续上游（IMEM/SMMU/MDP SID
+  已核实，额外skip SID未证实）。详见docs/memory-map.md。
+- 本地验证：Python复刻动态算法+真实DTB，prepared 90条、零重叠、
+  Conv 10.73GiB，静态71条全页对齐。
+- uefi-ruyi仓库（sheng分支）：
+  - Platforms/Xiaomi/shengPkg/Library/MemoryMapLib/MemoryMapLib.c（新增）
+  - Platforms/Xiaomi/shengPkg/ruyi.dsc
+  - Resources/Configs/ruyi.toml
+  - docs/memory-map.md（新增）、docs/push-manifest.md（本清单更新）
