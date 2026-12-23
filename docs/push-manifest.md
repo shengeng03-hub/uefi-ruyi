@@ -10,6 +10,7 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
 | Platforms/Xiaomi/shengPkg/ruyi.dsc | 就绪（草案） | 由 sheng.dsc 改：PLATFORM_NAME/GUID、OUTPUT Build/ruyiPkg、FLASH_DEFINITION ruyi.fdf、RUYI_VENDOR_HW=0、SMBIOS ruyi、帧缓冲 1224x2912（Display Reserved 0xFC400000）、UniXNU 四件套组件；RUYI_RAM_GB=12/DDR基址已采集填实，栈/MemoryMapLib待写ruyi内存表 |
 | Platforms/Xiaomi/shengPkg/ruyi.fdf | 就绪（草案） | 由 sheng.fdf 改：FD 名保持 SILICIUM_UEFI、RUYI_VENDOR_HW 条件、补 UniXNURamDiskDxe/DarwinBoot INF、去掉 sheng DTB 注释块 |
 | Silicon/Qualcomm/PineapplePkg/PineapplePkg.dsc.inc | 就绪（草案） | 上游无 SM8650 pkg，由 KailuaPkg.dsc.inc 改：SM8650 SMBIOS、8 核/4 簇、ACPI OEM；GIC基址已真机核实（0x17100000/0x17180000），errata/SEC库待核 |
+| Resources/Configs/ruyi.toml | 就绪 | 构建#4报错 missing file 后补：格式同上游 sheng.toml（boot_shim/uefi_fd/boot_image_kernel/boot_image，无 dsc/帧缓冲字段）；uefi_fd 0xA7100000/0x300000 同 sheng/giulia/peridot，待与 fork 内 FD_BASE/FD_SIZE 核对；header_version=4（原厂 boot 实测，os_version 字段为 0 故省略） |
 | docs/binaries-trim.md | 就绪 | Binaries 阶段1裁剪原则与阶段3自备路径 |
 | docs/push-manifest.md | 就绪 | 本清单 |
 | README.md（本地 uefi-ruyi/README.md） | 待定 | 改动清单，推到仓库根会覆盖上游 README，推送前决定是否改名 docs/ruyi-porting.md |
@@ -34,6 +35,10 @@ fork 自 UniXNU/uefi-sheng @ f8cd5789）。本地源在
 - uefi-ruyi仓库：Platforms/Xiaomi/shengPkg/ruyi.dsc、
   Silicon/Qualcomm/PineapplePkg/PineapplePkg.dsc.inc、
   docs/push-manifest.md
+
+## 本轮待推送（构建#4 missing ruyi.toml 修复，未推送）
+- uefi-ruyi仓库：Resources/Configs/ruyi.toml（新增）、
+  docs/push-manifest.md（本清单更新）
 
 ## 构建期待确认（首次 CI）
 - Include/APRIORI.inc、DXE.inc、RAW.inc、QcomPkg/Extra.fdf.inc 是否
