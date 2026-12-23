@@ -22,7 +22,7 @@
   # sheng: vendor HW init blanks the panel). Flip to 1 only in stage 3.
   RUYI_VENDOR_HW                 = 0
 !ifndef RUYI_RAM_GB
-  # TODO(真机采集): MIX Flip ships 12/16 GiB; set from /proc/meminfo.
+  # 2026-12-23真机采集: MemTotal 11442704 kB = 12GB版 (非16GB)。
   DEFINE RUYI_RAM_GB             = 12
 !endif
 
@@ -32,11 +32,15 @@
 !include PineapplePkg/PineapplePkg.dsc.inc
 
 [PcdsFixedAtBuild]
-  # TODO(真机采集): DDR base copied from sheng; verify via /proc/iomem.
+  # DDR base verified 2026-12-23真机 /proc/iomem: System RAM首段
+  # 0x816e1000-0x819fffff, 低段至0xffffffff, 高段
+  # 0x880000000-0xaffffefff, 段合计约11.19GiB (12GB版)。
   gArmTokenSpaceGuid.PcdSystemMemoryBase|0x80000000
 
-  # TODO: stack base is sheng FD-window specific (FD @0xa7100000);
-  # recompute once ruyi memory map is collected. Compile-only placeholder.
+  # TODO: stack base is sheng FD-window specific (FD @0xa7100000).
+  # ruyi内存映射已采集 (2026-12-23): 0xa7000000-0xa73fffff为reserved,
+  # 内核code 0xa8010000起; FD落点/stack base须与MemoryMapLib的ruyi
+  # 内存表一起定, 现值仅供编译, 禁止真机引导。
   gArmPlatformTokenSpaceGuid.PcdCPUCoresStackBase|0xA760D000
   gArmPlatformTokenSpaceGuid.PcdCPUCorePrimaryStackSize|0x40000
 
@@ -64,8 +68,12 @@
 
 [LibraryClasses]
   # TODO: sheng MemoryMapLib/ConfigurationMapLib/PlatformSecLib carry sheng
-  # reservations; reused for compile only. Replace with ruyi map after
-  # 真机采集 (RAM映射) before any boot attempt.
+  # reservations; reused for compile only. ruyi RAM映射已采集
+  # (2026-12-23, 见board.toml硬件事实), 须据此写ruyi内存表
+  # (reserved段: 0x82800000-0x847fffff, 0xa7000000-0xa73fffff,
+  # 0xccc00000-0xd7ffffff, 0xe3800000-0xf7bfffff,
+  # 0xfb800000-0xfeefffff, 0xaef010000-0xafcbfffff等)
+  # 后才能真机引导。
   MemoryMapLib|shengPkg/Library/MemoryMapLib/MemoryMapLib.inf
 !if $(RUYI_VENDOR_HW) == 0
   PlatformSecLib|shengPkg/Library/PlatformSecLib/PlatformSecLib.inf
